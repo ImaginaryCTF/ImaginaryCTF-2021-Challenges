@@ -1,0 +1,16 @@
+FROM python:slim AS app
+
+RUN pip install pycryptodome --no-cache-dir
+
+FROM redpwn/jail
+COPY --from=app / /srv
+COPY zkpod.py /srv/app/run
+RUN chmod 755 /srv/app/run
+COPY flag.txt /srv/app/flag.txt
+RUN chmod 444 /srv/app/flag.txt
+COPY private.txt /srv/app/private.txt
+RUN chmod 444 /srv/app/private.txt
+
+ENV JAIL_MEM 20M
+ENV JAIL_TIME 100
+ENV JAIL_CONNS_PER_IP 1

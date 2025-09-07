@@ -1,0 +1,19 @@
+version: "3.3"
+services:
+    dilemma:
+        container_name: dilemma
+        build:
+            context: .
+            dockerfile: Dockerfile
+        logging:
+            driver: "json-file"
+        ports:
+            - "22222:22"
+        cap_drop:
+          - all
+        cap_add:
+          - sys_admin
+          - net_bind_service
+          - setuid
+          - setgid
+          - chown

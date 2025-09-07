@@ -1,0 +1,3 @@
+CREATE TABLE users (username, password)
+
+INSERT INTO users VALUES ("admin", "ictf{n1c3_fil73r_byp@ss_7130676d}")

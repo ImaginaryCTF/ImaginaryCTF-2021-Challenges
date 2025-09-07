@@ -1,0 +1,4 @@
+*.o
+__pycache__/
+*.gdb_history
+*.vvp

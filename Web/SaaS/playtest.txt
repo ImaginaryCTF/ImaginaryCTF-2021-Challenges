@@ -1,0 +1,2 @@
+playtest by Robin_Jadoul
+/backend?query=p+fl?g.txt prints the flag nicely by instructing `sed` to print it and bypassing the flag blacklist with a glob

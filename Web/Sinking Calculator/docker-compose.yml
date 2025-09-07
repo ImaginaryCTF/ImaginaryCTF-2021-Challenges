@@ -1,0 +1,14 @@
+version: '3.3'
+services:
+  deployment:
+    build: .
+    ports:
+      - 10008:5000
+    cap_drop:
+      - all
+    cap_add:
+      - chown
+      - dac_override
+      - setgid
+      - setuid
+      - net_bind_service

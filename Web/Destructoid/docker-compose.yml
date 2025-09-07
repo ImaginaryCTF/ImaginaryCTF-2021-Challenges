@@ -1,0 +1,32 @@
+version: "3.3"
+services:
+    destructoid:
+        container_name: destructoid
+        build:
+            dockerfile: Dockerfile
+            context: .
+        ports:
+          - 10001:5000
+        logging:
+            driver: "json-file"
+#        networks:
+#            net:
+#            ipv4_address: 10.99.1.2
+        cap_drop:
+          - all
+        cap_add:
+          - chown
+          - dac_override
+          - setgid
+          - setuid
+          - net_bind_service
+
+networks:
+  net:
+    # Prevent outgoing network access
+    driver: bridge
+    internal: true
+    ipam:
+      driver: default
+      config:
+        - subnet: 10.99.1.0/24
